@@ -34,7 +34,7 @@ class VoteController extends AbstractController
     #[Route('/vote/create', 'app_createvoteevent')]
     public function createVote(Request $request, EntityManagerInterface $entityManager)
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_CREATEVOTE');
         /**
          * @var User $user
@@ -87,7 +87,7 @@ class VoteController extends AbstractController
     #[Route('/vote/list', 'app_listvoteevents')]
     public function listVoteEvents(EntityManagerInterface $entityManager)
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
 
         $criteria = new Criteria();
         $criteria->where(Criteria::expr()->neq('status', VoteEventStatusEnumeration::STATUS_DELETED));
@@ -314,7 +314,7 @@ class VoteController extends AbstractController
     #[Route('/vote/delete', name: "app_scrubvoteevent")]
     public function scrubvoteevent(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
@@ -369,7 +369,7 @@ class VoteController extends AbstractController
     #[Route('/vote/{voteid?}/{vendorid?}', 'app_staffvote')]
     public function vote(EntityManagerInterface $entityManager, Request $request, Session $session, ?int $voteid, ?int $vendorid)
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */

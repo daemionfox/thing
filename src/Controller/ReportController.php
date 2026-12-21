@@ -23,7 +23,7 @@ class ReportController extends AbstractController
     #[Route('/reports', name: 'app_reportlist')]
     public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */
@@ -43,7 +43,7 @@ class ReportController extends AbstractController
     #[Route('/reports/votebreakdown', name: 'app_reportvotes')]
     public function voteBreakdown(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
 
         $user = $this->getUser();
 

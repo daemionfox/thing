@@ -60,7 +60,7 @@ class VendorController extends AbstractController
     #[Route('/vendor', name: 'app_vendor')]
     public function index(PaginatorInterface $paginator, Request $request): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */
@@ -98,7 +98,7 @@ class VendorController extends AbstractController
     public function collectimages(Request $request, KernelInterface $kernel, EntityManagerInterface $entityManager, ParameterBagInterface $parameterBag, LoggerInterface $logger): Response
     {
         set_time_limit(-1);
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
         $vendorID = $request->query->get('vendor', '');
         if (empty($vendorID)) {
@@ -123,7 +123,7 @@ class VendorController extends AbstractController
     public function viewvendor(Request $request, EntityManagerInterface $entityManager): Response
     {
 
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
 
 
         $user = $this->getUser();
@@ -168,7 +168,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/addnote', name: 'app_addvendornote')]
     public function addnote(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
         /**
          * @var User $user
@@ -201,7 +201,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/deletenote', name: 'app_deletevendornote')]
     public function deletenote(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
         /**
          * @var User $user
@@ -219,7 +219,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/edit/{vendorID?}', name: 'app_editvendor')]
     public function editvendor(Request $request, EntityManagerInterface $entityManager, ?string $vendorID): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
         $user = $this->getUser();
 
@@ -284,7 +284,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/delete', name: "app_deletevendor")]
     public function deletevendor(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
         /**
          * @var User $user
@@ -304,7 +304,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/scrub', name: "app_scrubvendors")]
     public function scrubvendors(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
@@ -360,7 +360,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/getlist', name: "app_downloadvendorlist")]
     public function downloadFilteredList(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
         /**
@@ -455,7 +455,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/resetcategories', name: "app_resetvendorcategory")]
     public function fixcategories(EntityManagerInterface $entityManager): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
         $vendors = $entityManager->getRepository(Vendor::class)->findAll();
@@ -479,7 +479,7 @@ class VendorController extends AbstractController
     #[Route('/vendor/autoscreen', name: "app_vendorautoscreen")]
     public function vendorAutoScreen(): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
 

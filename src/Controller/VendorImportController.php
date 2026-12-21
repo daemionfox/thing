@@ -59,7 +59,7 @@ class VendorImportController extends AbstractController
     #[Route('/vendor/import', name: 'app_vendorimport')]
     public function importCSVForm(Request $request): Response
     {
-        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITVENDOR');
 
 
