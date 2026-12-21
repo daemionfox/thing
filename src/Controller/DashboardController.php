@@ -34,7 +34,7 @@ class DashboardController extends AbstractController
     #[Route('/', name: 'app_dashboard')]
     public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
+        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */
@@ -58,7 +58,7 @@ class DashboardController extends AbstractController
     #[Route('/addmessage', name:'app_addmessage')]
     public function addmessage(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
+        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
 
         /**
@@ -101,7 +101,7 @@ class DashboardController extends AbstractController
     #[Route('/changepassword', name: 'app_changepassword')]
     public function changepassword(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
+        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */
@@ -156,7 +156,7 @@ class DashboardController extends AbstractController
     #[Route('/stafflist', name: 'app_stafflist')]
     public function stafflist(): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_USER');
+        // $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         /**
          * @var User $user
          */
