@@ -40,7 +40,7 @@ class RegistrationController extends AbstractController
     #[Route('/register', name: 'app_register')]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, UserAuthenticatorInterface $userAuthenticator, LoginAuthenticator $authenticator, EntityManagerInterface $entityManager, ManagerRegistry $doctrine, MailerInterface $mailer): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
 
         /**
@@ -107,7 +107,7 @@ class RegistrationController extends AbstractController
     #[Route('/editstaff', name: 'app_editstaff')]
     public function editstaff(Request $request, UserPasswordHasherInterface $userPasswordHasher, UserAuthenticatorInterface $userAuthenticator, LoginAuthenticator $authenticator, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
 
         /**
@@ -152,7 +152,7 @@ class RegistrationController extends AbstractController
     #[Route('/verify/email', name: 'app_verify_email')]
     public function verifyUserEmail(Request $request, TranslatorInterface $translator): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
 
         // validate email confirmation link, sets User::isVerified=true and persists
         try {
@@ -172,7 +172,7 @@ class RegistrationController extends AbstractController
     #[Route('/deletestaff', name: "app_deletestaff")]
     public function remove(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
         $this->denyAccessUnlessGranted('ROLE_EDITSTAFF');
 
         /**

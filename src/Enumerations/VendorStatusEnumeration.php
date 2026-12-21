@@ -17,6 +17,8 @@ class VendorStatusEnumeration
 //    const STATUS_PENDING = 'Pending';
 //    const STATUS_DENIED = 'Denied';
     const STATUS_CANCELLED = 'Cancelled';
+    const STATUS_REJECTED  = 'Rejected';
+    const STATUS_MINFAIL = 'Minimum Requirements Not Met';
 //    const STATUS_DEFERRED = 'Deferred';
 //    const STATUS_PASSED = 'Passed';
 //    const STATUS_FAILED = 'Failed';
