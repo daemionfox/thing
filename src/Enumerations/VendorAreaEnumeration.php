@@ -12,7 +12,7 @@ class VendorAreaEnumeration
 
     const AREA_GENERAL = "General Area";
     const AREA_BODEGA = "Bodega";
-    const AREA_MATURE = "18+ Section";
+    const AREA_MATURE = "18+ Area";
 
 
     public static function normalize(string $string)

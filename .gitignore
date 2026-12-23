@@ -18,3 +18,4 @@ data/*
 cache/*
 /.env*
 
+/src/Controller/TestController.php

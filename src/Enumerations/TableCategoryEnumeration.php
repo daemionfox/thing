@@ -17,7 +17,7 @@ class TableCategoryEnumeration extends \Eloquent\Enumeration\AbstractEnumeration
     const CATEGORY_TATTOO = 'Tattoo Booth';
     const CATEGORY_ISLAND = "Island";
     const CATEGORY_BODEGA = 'Bodega';
-    const CATEGORY_MATURE = '18+ Section';
+    const CATEGORY_MATURE = '18+ Area';
     const CATEGORY_ENDCAP = 'With Endcap';
     const CATEGORY_EVERYTHINGELSE = 'Standard Table';
 
